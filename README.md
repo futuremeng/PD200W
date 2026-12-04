@@ -4,13 +4,15 @@ PD200W 音效处理器的 EQ 预设合集，共 35 个中文风格预设（低�
 
 ## 文件说明
 
-- `<名字>-PD200W.cfg`：导入用，固定 5 个 map_points（第 5 段是高频架），UTF-8 + CRLF + 4 空格，字段与 PD200W 自己导出的文件逐项一致。
-- `<名字>-PD200W-full.cfg`：源文件是 10 段时留的原样档，**不要导入**（PD200W 只有 5 个槽）。
+- `<名字>-PD200W.cfg`（仓库根目录）：导入用，固定 5 个 map_points（第 5 段是高频架），UTF-8 + CRLF + 4 空格，字段与 PD200W 自己导出的文件逐项一致。
+- `full/<名字>-PD200W-full.cfg`：源文件是 10 段时留的原样档，**不要导入**（PD200W 只有 5 个槽）。
 
 ## 生成方法
 
+由本地转换脚本从 `.equ` / `.cfg` / `.DM40` / `.bin` 源文件批量转出：
+
 ```bash
-cd /Users/futuremeng/Downloads/音效 && python3 to_pd200w.py --hand *.equ *.cfg *.DM40
+python3 to_pd200w.py --hand *.equ *.cfg *.DM40
 ```
 
 ## 预设清单
