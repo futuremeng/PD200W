@@ -1,14 +1,21 @@
-# PD200W 预设导出说明
+# PD200W 音效预设
 
-生成命令：
-```bash
-cd /Users/futuremeng/Downloads/音效 && python3 to_pd200w.py --hand *.equ *.cfg *.DM40
-```
+PD200W 音效处理器的 EQ 预设合集，共 35 个中文风格预设（低沉、磁性、贴耳、对讲机、电话音、留声机等），均为可直接导入设备的 `.cfg` 文件。
+
+## 文件说明
 
 - `<名字>-PD200W.cfg`：导入用，固定 5 个 map_points（第 5 段是高频架），UTF-8 + CRLF + 4 空格，字段与 PD200W 自己导出的文件逐项一致。
 - `<名字>-PD200W-full.cfg`：源文件是 10 段时留的原样档，**不要导入**（PD200W 只有 5 个槽）。
 
-## 一、从文件解码/直转的 28 个
+## 生成方法
+
+```bash
+cd /Users/futuremeng/Downloads/音效 && python3 to_pd200w.py --hand *.equ *.cfg *.DM40
+```
+
+## 预设清单
+
+### 一、从文件解码/直转的 28 个
 
 | 预设 | 来源 | 曲线 |
 |---|---|---|
@@ -41,7 +48,7 @@ cd /Users/futuremeng/Downloads/音效 && python3 to_pd200w.py --hand *.equ *.cfg
 | 贴耳 | 贴耳.equ | HPF 20(旁通) · LPF 20000(旁通) · 62.5Hz +0 dB Q1 peaking / 369.148Hz -2.52414 dB Q1.5 peaking / 694.708Hz -3 dB Q1.5 peaking / 2675.19Hz +3 dB Q0.5 peaking / 12000Hz +0 dB Q0.7 高架 |
 | 轻薄 | 轻薄.cfg | HPF 212.221(通) · LPF 20000(通) · 125Hz +0 dB Q1 peaking / 250Hz +0 dB Q1 peaking / 500Hz -3 dB Q0.7 peaking / 1000Hz +0 dB Q1 peaking / 2000Hz +0 dB Q0.5 peaking |
 
-## 二、手工近似的 7 个（只有 .bin 来源，**不是原值**）
+### 二、手工近似的 7 个（只有 .bin 来源，**不是原值**）
 
 .bin 是整机参数块：159 个位置化数值、无键名，段型/单位/哪几段是 EQ 判断不出来，所以这 7 条按名字含义设计。
 写法参照设备自己的窄带类预设：电话音 HPF657/LPF3100 + 900Hz +12dB；游戏对讲机 HPF657/LPF5363 + 906Hz +8.4dB；
@@ -57,7 +64,7 @@ cd /Users/futuremeng/Downloads/音效 && python3 to_pd200w.py --hand *.equ *.cfg
 | 留声机 | HPF 320(通) · LPF 3600(通) · 500Hz +3 dB Q1 peaking / 900Hz +7 dB Q1 peaking / 1700Hz +5 dB Q1 peaking / 2800Hz +2 dB Q2 peaking / 8000Hz -7 dB Q1 高架 | 78 转针唱的窄带感：320–3600Hz，中频 +7/+5dB，8k −7dB；带宽比设备自己的 电话音 略宽 |
 | 老式收音机 | HPF 200(通) · LPF 4200(通) · 250Hz +3 dB Q1 peaking / 900Hz +7 dB Q1 peaking / 1700Hz +4 dB Q1 peaking / 3000Hz +2 dB Q1.5 peaking / 8000Hz -8 dB Q1 高架 | 电子管收音机：200–4200Hz，900Hz 抬 +7dB，8k −8dB，比 留声机 略宽略平 |
 
-## 三、已知的表达限制
+## 已知限制
 
 - 5 个来自 PD100XW 的 .cfg（共鸣增强/水下/电话音/自然/轻薄）第 5 段原本是 peaking(type0)，按原样保留；PD200W 自己导出的文件第 5 段总是高频架。若导入后第 5 段显示成“高频架”，手动切回 peaking 即可。
 - 源里超出 ±12 dB 的架子已等价改写到滤波器：原声 26Hz −15.45dB 低架→HPF70、13924Hz −24dB 高架→由 LPF12957 承担；圆润 60Hz −24dB 低架→HPF60。
